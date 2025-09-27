@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter using HTML</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background-color: #222;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        button {
+            margin: 10px;
+            padding: 10px 20px;
+            background-color: #444;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #555;
+        }
+
+        #error {
+            display: none;
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Counter using HTML</h1>
+        <div id="counter-box">
+            <div id="count">Your Current Count is : <span id="count-value">1</span></div>
+            <div id="error">Error : Cannot go below 0</div>
+            <button id="decrement">Decrement</button>
+            <button id="increment">Increment</button>
+            <button id="clear">Clear</button>
+        </div>
+    </div>
+
+    <script>
+        let count = 1;
+        let countValue = document.getElementById('count-value');
+        let errorMessage = document.getElementById('error');
+
+        document.getElementById('decrement').addEventListener('click', function () {
+            if (count > 0) {
+                count--;
+                countValue.textContent = count;
+                errorMessage.style.display = 'none';
+            } else {
+                errorMessage.style.display = 'block';
+            }
+        });
+
+        document.getElementById('increment').addEventListener('click', function () {
+            count++;
+            countValue.textContent = count;
+            errorMessage.style.display = 'none';
+        });
+
+        document.getElementById('clear').addEventListener('click', function () {
+            count = 1;
+            countValue.textContent = count;
+            errorMessage.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
